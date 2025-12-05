@@ -11,13 +11,14 @@ const AllAppsPage = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [sort, setSort] = useState("size");
   const [order, setOrder] = useState("");
+  const [searchText, setSearchText] = useState("");
   const limit = 10;
   // const apps = useLoaderData();
   // console.log(currentPage + 1)
 
   useEffect(() => {
     fetch(
-      `http://localhost:5000/apps?limit=${limit}&skip=${limit * currentPage}&sort=${sort}&order=${order}`
+      `http://localhost:5000/apps?limit=${limit}&skip=${limit * currentPage}&sort=${sort}&order=${order}&search=${searchText}`
     )
       .then((res) => res.json())
       .then((res) => {
@@ -26,13 +27,19 @@ const AllAppsPage = () => {
         const page = Math.ceil((totaleApps * limit) / 100);
         setTotalePage(page);
       });
-  }, [totaleApps, currentPage, order, sort]);
+  }, [totaleApps, currentPage, order, sort, searchText]);
 
   // sortHnadle
   const sortHnadle = e => {
-    console.log(e.target.value);
+    // console.log(e.target.value);
     setSort(e.target.value.split("-")[0])
     setOrder(e.target.value.split("-")[1])
+  }
+
+  // handleSearch
+  const handleSearch = e => {
+    console.log(e.target.value)
+    setSearchText(e.target.value);
   }
 
   return (
@@ -74,7 +81,7 @@ const AllAppsPage = () => {
                 <path d="m21 21-4.3-4.3"></path>
               </g>
             </svg>
-            <input type="search" className="" placeholder="Search Apps" />
+            <input onChange={handleSearch} type="search" className="" placeholder="Search Apps" />
           </label>
         </form>
 
